@@ -1,23 +1,124 @@
+import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useEffect, useRef } from "react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { BirthForm, type FormErrors } from "@/components/BirthForm";
+import { ChartResults } from "@/components/ChartResults";
+import type { BirthInput } from "@/lib/astro/birth-input";
+import { calculateChart } from "@/lib/chart.functions";
+
+const TITLE = "Vedic Birth Chart Calculator — Lunar Persuasion";
+const DESCRIPTION =
+  "Generate a sidereal Vedic birth chart in the South Indian style: Lahiri ayanamsha, true Rahu and Ketu, whole sign houses, nakshatras and Vimshottari Dasha.";
+
 export const Route = createFileRoute("/")({
+  // ?embed=1 hides the page header and footer for use inside an iframe.
+  validateSearch: (search: Record<string, unknown>): { embed?: boolean } => {
+    const value = search["embed"];
+    return value === 1 || value === "1" || value === true ? { embed: true } : {};
+  },
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { embed } = Route.useSearch();
+  const calculate = useServerFn(calculateChart);
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  const mutation = useMutation({
+    mutationFn: (input: BirthInput) => calculate({ data: input }),
+  });
+  const result = mutation.data;
+  const chart = result?.ok ? result.chart : null;
+
+  useEffect(() => {
+    if (chart) resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [chart]);
+
+  // Inside an iframe, tell the host page how tall the content is so it can resize the frame.
+  useEffect(() => {
+    if (window.parent === window) return;
+    const post = () =>
+      window.parent.postMessage(
+        { type: "lunar-persuasion:height", height: document.documentElement.scrollHeight },
+        "*",
+      );
+    const observer = new ResizeObserver(post);
+    observer.observe(document.body);
+    post();
+    return () => observer.disconnect();
+  }, []);
+
+  let serverErrors: FormErrors = {};
+  if (mutation.isError) {
+    serverErrors = { form: "Something went wrong while preparing the chart. Please try again." };
+  } else if (result && !result.ok) {
+    serverErrors = { [result.field]: result.message };
+  }
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      {embed ? null : (
+        <header className="border-b border-border">
+          <div className="mx-auto flex max-w-5xl items-baseline justify-between gap-4 px-5 py-5">
+            <p className="font-display text-2xl font-semibold tracking-wide">Lunar Persuasion</p>
+            <p className="hidden text-xs uppercase tracking-[0.25em] text-muted-foreground sm:block">
+              Sidereal Vedic Astrology
+            </p>
+          </div>
+        </header>
+      )}
+
+      <main className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs uppercase tracking-[0.3em] text-gold-deep">Jyotisha</p>
+          <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">
+            Vedic Birth Chart Calculator
+          </h1>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            Enter the birth details to prepare a sidereal chart in the traditional South Indian
+            style.
+          </p>
+          <p className="mt-4 text-sm tracking-wide text-muted-foreground">
+            Sidereal zodiac · Lahiri ayanamsha · True Rahu &amp; Ketu · Whole sign houses
+          </p>
+        </div>
+
+        <div className="mx-auto mt-10 max-w-2xl border border-border bg-card p-5 sm:p-8">
+          <BirthForm
+            pending={mutation.isPending}
+            serverErrors={serverErrors}
+            onSubmit={(input) => mutation.mutate(input)}
+          />
+        </div>
+
+        <div ref={resultsRef} className="scroll-mt-6">
+          {chart ? (
+            <div className="mt-14">
+              <ChartResults chart={chart} />
+            </div>
+          ) : null}
+        </div>
+      </main>
+
+      {embed ? null : (
+        <footer className="border-t border-border">
+          <p className="mx-auto max-w-5xl px-5 py-6 text-sm text-muted-foreground">
+            Lunar Persuasion · Place names from GeoNames (CC BY 4.0) via Open-Meteo.
+          </p>
+        </footer>
+      )}
     </div>
   );
 }

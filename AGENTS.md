@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Planetary positions come only from an `EphemerisEngine` (src/lib/astro/engine.server.ts), called on the server; UI and derivation code never compute or approximate positions. Why: accuracy and a swappable engine.
+- Any engine that is not verified astronomy sets `isDemonstration: true`, and the UI must label its results. Why: sample data must never pass as a real chart.
+- Derivations from longitudes (houses, nakshatras, combustion, dasha) are pure functions in src/lib/astro with tests in src/test/astro.test.ts. Why: rules stay checkable without an engine.
+- Birth details are never written to storage or logs. Why: visitors' data is not kept without an explicit request.
+- Keep docs/calculation-interface.md in step with src/lib/astro/types.ts. Why: it is the documented backend contract.

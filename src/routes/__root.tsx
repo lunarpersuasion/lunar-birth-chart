@@ -81,14 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Lunar Persuasion — Vedic Birth Chart Calculator" },
+      { name: "description", content: "Sidereal Vedic birth chart calculator from Lunar Persuasion: Lahiri ayanamsha, whole sign houses and Vimshottari Dasha." },
+      { name: "author", content: "Lunar Persuasion" },
+      { property: "og:title", content: "Lunar Persuasion — Vedic Birth Chart Calculator" },
+      { property: "og:description", content: "Sidereal Vedic birth chart calculator from Lunar Persuasion: Lahiri ayanamsha, whole sign houses and Vimshottari Dasha." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -96,6 +95,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;500;600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
