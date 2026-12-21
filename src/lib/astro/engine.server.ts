@@ -1,3 +1,5 @@
+import { computeRawPositions } from "./swisseph/core";
+import { getSwissEph } from "./swisseph/runtime.server";
 import type { EngineInfo, RawPositions } from "./types";
 
 /**
@@ -17,33 +19,21 @@ export interface EphemerisEngine {
 }
 
 /**
- * Stand-in until Swiss Ephemeris is connected. Returns ONE FIXED SAMPLE CHART and
- * ignores its input, so nothing it returns can be mistaken for a calculation.
+ * Swiss Ephemeris 2.10.03 with its own data files (1800–2400 CE), used under the AGPL.
+ * Checked against NASA JPL Horizons in src/test/swisseph.test.ts.
+ * If it cannot start or the date is not covered it throws: there is no fallback engine.
  */
-const demonstrationEngine: EphemerisEngine = {
+const swissEphemerisEngine: EphemerisEngine = {
   info: {
-    id: "demonstration",
-    name: "Demonstration data (no astronomical engine connected)",
-    isDemonstration: true,
+    id: "swisseph",
+    name: "Swiss Ephemeris 2.10.03",
+    isDemonstration: false,
   },
-  async compute() {
-    return {
-      ayanamsha: null,
-      ascendant: 98.4,
-      bodies: {
-        sun: { longitude: 76.2167, speed: 0.955 },
-        moon: { longitude: 201.55, speed: 13.1 },
-        mars: { longitude: 14.9, speed: 0.71 },
-        mercury: { longitude: 84.05, speed: -0.42 },
-        jupiter: { longitude: 312.75, speed: 0.08 },
-        venus: { longitude: 41.2, speed: 1.19 },
-        saturn: { longitude: 245.6, speed: -0.05 },
-        rahu: { longitude: 172.35, speed: -0.053 },
-      },
-    };
+  async compute(input) {
+    return computeRawPositions(await getSwissEph(), input);
   },
 };
 
 export function getEphemerisEngine(): EphemerisEngine {
-  return demonstrationEngine;
+  return swissEphemerisEngine;
 }
