@@ -7,13 +7,14 @@ import { BirthForm, type FormErrors } from "@/components/BirthForm";
 import { ChartResults } from "@/components/ChartResults";
 import type { BirthInput } from "@/lib/astro/birth-input";
 import { calculateChart } from "@/lib/chart.functions";
+import { SOURCE_CODE_URL } from "@/lib/site";
 
 const TITLE = "Vedic Birth Chart Calculator — Lunar Persuasion";
 const DESCRIPTION =
   "Generate a sidereal Vedic birth chart in the South Indian style: Lahiri ayanamsha, true Rahu and Ketu, whole sign houses, nakshatras and Vimshottari Dasha.";
 
 export const Route = createFileRoute("/")({
-  // ?embed=1 hides the page header and footer for use inside an iframe.
+  // ?embed=1 hides the page header for use inside an iframe; the licence notice stays.
   validateSearch: (search: Record<string, unknown>): { embed?: boolean } => {
     const value = search["embed"];
     return value === 1 || value === "1" || value === true ? { embed: true } : {};
@@ -112,13 +113,30 @@ function Index() {
         </div>
       </main>
 
-      {embed ? null : (
-        <footer className="border-t border-border">
-          <p className="mx-auto max-w-5xl px-5 py-6 text-sm text-muted-foreground">
-            Lunar Persuasion · Place names from GeoNames (CC BY 4.0) via Open-Meteo.
+      <footer className="border-t border-border">
+        <div className="mx-auto max-w-5xl space-y-1 px-5 py-6 text-sm text-muted-foreground">
+          <p>
+            {embed ? "" : "Lunar Persuasion · "}Planetary positions by Swiss Ephemeris (Astrodienst
+            AG). This calculator is free software under the GNU Affero General Public License,
+            version 3 or later
+            {SOURCE_CODE_URL ? (
+              <>
+                {" · "}
+                <a
+                  href={SOURCE_CODE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-2 hover:text-foreground"
+                >
+                  Source code
+                </a>
+              </>
+            ) : null}
+            .
           </p>
-        </footer>
-      )}
+          <p>Place names from GeoNames (CC BY 4.0) via Open-Meteo.</p>
+        </div>
+      </footer>
     </div>
   );
 }

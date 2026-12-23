@@ -109,6 +109,9 @@ export function ChartResults({ chart }: { chart: ChartResult }) {
           <Fact label="Universal Time">
             {birth.utc.slice(0, 16).replace("T", " ")} UT
           </Fact>
+          {chart.settings.ayanamshaDegrees !== null ? (
+            <Fact label="Lahiri ayanamsha">{formatDms(chart.settings.ayanamshaDegrees)}</Fact>
+          ) : null}
         </dl>
         {!birth.timeKnown ? (
           <p className="border-l-2 border-gold bg-gold-soft px-3 py-2 leading-relaxed">
@@ -146,6 +149,12 @@ export function ChartResults({ chart }: { chart: ChartResult }) {
 
       <section className="space-y-5">
         <SectionTitle>Planetary positions</SectionTitle>
+        {demo ? null : (
+          <p className="text-sm text-muted-foreground">
+            Calculated with {chart.engine.name}: sidereal zodiac, Lahiri ayanamsha, true Rahu and
+            Ketu, whole sign houses.
+          </p>
+        )}
         <Table>
           <TableHeader>
             <TableRow>

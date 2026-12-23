@@ -36,3 +36,6 @@ use the editor.
 - Derivations from longitudes (houses, nakshatras, combustion, dasha) are pure functions in src/lib/astro with tests in src/test/astro.test.ts. Why: rules stay checkable without an engine.
 - Birth details are never written to storage or logs. Why: visitors' data is not kept without an explicit request.
 - Keep docs/calculation-interface.md in step with src/lib/astro/types.ts. Why: it is the documented backend contract.
+- The engine is Swiss Ephemeris under AGPL-3.0-or-later: the whole project is AGPL, the footer keeps the licence notice and source link (src/lib/site.ts), and no proprietary-only code may be added. Why: owner chose the free licence.
+- No fallback engine: if Swiss Ephemeris cannot start or a date is outside its data files, the request fails. Why: never substitute lower-precision positions silently.
+- The WebAssembly file is imported as `*.wasm?module` for the published server (see the plugin in vite.config.ts) and compiled from disk only in dev; ephemeris data is the generated base64 module, loaded lazily. Why: the published server cannot compile WebAssembly from bytes or read files.

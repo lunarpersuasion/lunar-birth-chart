@@ -38,6 +38,23 @@ Ketu is always Rahu + 180°.
 `info.isDemonstration` must be `true` for any engine that is not verified astronomy. The
 interface shows a demonstration banner whenever it is set.
 
+### Connected engine: Swiss Ephemeris
+
+- Swiss Ephemeris 2.10.03 (C library compiled to WebAssembly, npm `swisseph-wasm`) with its
+  own planet and Moon data files for 1800–2400 CE. Licence: AGPL-3.0-or-later, so this whole
+  project is AGPL and its source must be offered to visitors (`SOURCE_CODE_URL` in
+  src/lib/site.ts).
+- Calls: `swe_set_sid_mode(SE_SIDM_LAHIRI)`, `swe_calc_ut` with
+  `SEFLG_SWIEPH | SEFLG_SPEED | SEFLG_SIDEREAL` for Sun to Saturn and `SE_TRUE_NODE`,
+  `swe_houses_ex` (sidereal) for the Ascendant, `swe_get_ayanamsa_ut` for the ayanamsha.
+- No fallback: if the library cannot start, or a date is outside the data files (where the
+  library would switch to its lower-precision built-in ephemeris), the request fails.
+- src/lib/astro/swisseph/core.ts talks to the library; runtime.server.ts loads its files.
+  The data files are embedded by `bun scripts/build-ephemeris-data.mjs`.
+- Verification: src/test/swisseph.test.ts compares positions with NASA JPL Horizons
+  (apparent geocentric ecliptic longitude) for dates in 1944, 1985 and 2024 to within one
+  arcsecond, and the Ascendant with an independent formula.
+
 ## Fixed settings and conventions
 
 - Sidereal zodiac, Lahiri ayanamsha, true node, whole sign houses.
