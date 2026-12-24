@@ -93,7 +93,7 @@ function Index() {
             Vedic Birth Chart Calculator
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Enter your birth details to generate your sidereal Vedic birth chart in the traditional South Indian style, including planetary positions, nakshatras, and your Vimshottari Dasha cycles.
+            Generate your Vedic birth chart and explore your planetary placements, nakshatras, and Vimshottari Dasha periods using the sidereal zodiac.
           </p>
           <p className="mt-4 text-sm tracking-wide text-muted-foreground">
             Sidereal Zodiac · Lahiri Ayanamsha · True Rahu &amp; Ketu · Whole Sign Houses
