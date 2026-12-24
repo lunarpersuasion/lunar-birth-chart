@@ -10,7 +10,7 @@ details are not stored.
 Copyright (C) 2027 Lunar Persuasion Publishing LLC.
 
 Public source code:
-https://github.com/lunarpersuasion/Lunar-Persuasion-Vedic-Calculator
+https://github.com/lunarpersuasion/lunar-birth-chart
 
 ## Licence
 
