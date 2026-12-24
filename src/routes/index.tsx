@@ -116,9 +116,9 @@ function Index() {
       <footer className="border-t border-border">
         <div className="mx-auto max-w-5xl space-y-1 px-5 py-6 text-sm text-muted-foreground">
           <p>
-            {embed ? "" : "Lunar Persuasion · "}Planetary positions by Swiss Ephemeris (Astrodienst
-            AG). This calculator is free software under the GNU Affero General Public License,
-            version 3 or later
+            {embed ? "" : "Lunar Persuasion · "}Planetary positions by Swiss Ephemeris. This
+            calculator is free software under the GNU Affero General Public License, version 3 or
+            later
             {SOURCE_CODE_URL ? (
               <>
                 {" · "}

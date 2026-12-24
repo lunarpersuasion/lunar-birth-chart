@@ -1,29 +1,26 @@
-# Welcome to your Lovable project
+# Lunar Persuasion Vedic Birth Chart Calculator
 
-This project was built with [Lovable](https://lovable.dev).
+A sidereal Vedic birth chart calculator: Lahiri ayanamsha, true Rahu and Ketu,
+whole sign houses, nakshatras and padas, combustion, and Vimshottari Dasha,
+drawn as a traditional South Indian chart.
 
-## Build with Lovable
+Planetary positions are calculated on the server by Swiss Ephemeris. Birth
+details are not stored.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Licence
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+This project is free software under the GNU Affero General Public License,
+version 3 or later. See [LICENSE](LICENSE) for the full text and
+[NOTICE](NOTICE) for third-party copyright notices, including the Swiss
+Ephemeris notice and the address of its source code.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bunx vitest run
 ```
 
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+The backend calculation interface is documented in
+[docs/calculation-interface.md](docs/calculation-interface.md).
