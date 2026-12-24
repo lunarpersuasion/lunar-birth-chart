@@ -31,6 +31,8 @@ use the editor.
 
 ## Project rules
 
+- Sitemap paths derive from the router using src/lib/sitemap.ts; every route sets staticData.sitemap explicitly. Why: public pages stay discoverable without including non-page endpoints.
+
 - Planetary positions come only from an `EphemerisEngine` (src/lib/astro/engine.server.ts), called on the server; UI and derivation code never compute or approximate positions. Why: accuracy and a swappable engine.
 - Any engine that is not verified astronomy sets `isDemonstration: true`, and the UI must label its results. Why: sample data must never pass as a real chart.
 - Derivations from longitudes (houses, nakshatras, combustion, dasha) are pure functions in src/lib/astro with tests in src/test/astro.test.ts. Why: rules stay checkable without an engine.

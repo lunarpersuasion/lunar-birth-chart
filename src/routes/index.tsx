@@ -14,6 +14,7 @@ const DESCRIPTION =
   "Generate a sidereal Vedic birth chart in the South Indian style: Lahiri ayanamsha, true Rahu and Ketu, whole sign houses, nakshatras and Vimshottari Dasha.";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   // ?embed=1 hides the page header for use inside an iframe; the licence notice stays.
   validateSearch: (search: Record<string, unknown>): { embed?: boolean } => {
     const value = search["embed"];
