@@ -74,7 +74,11 @@ function Index() {
       {embed ? null : (
         <header className="border-b border-border">
           <div className="mx-auto flex max-w-5xl items-baseline justify-between gap-4 px-5 py-5">
-            <p className="font-display font-normal uppercase text-2xl tracking-wide">Lunar Persuasion</p>
+            <p className="font-display font-normal uppercase text-2xl tracking-wide">
+              <a href="https://www.lunarpersuasion.com" target="_blank" rel="noopener noreferrer">
+                Lunar Persuasion
+              </a>
+            </p>
             <p className="hidden text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground sm:block">
               Sidereal Vedic Astrology
             </p>
