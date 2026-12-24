@@ -83,16 +83,15 @@ function Index() {
 
       <main className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold-deep">Jyotisha</p>
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold-deep"></p>
           <h1 className="mt-3 font-display font-normal uppercase text-4xl leading-tight sm:text-5xl">
             Vedic Birth Chart Calculator
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Enter the birth details to prepare a sidereal chart in the traditional South Indian
-            style.
+            Enter your birth details to generate your sidereal Vedic birth chart in the traditional South Indian style, including planetary positions, nakshatras, and your Vimshottari Dasha cycles.
           </p>
           <p className="mt-4 text-sm tracking-wide text-muted-foreground">
-            Sidereal zodiac · Lahiri ayanamsha · True Rahu &amp; Ketu · Whole sign houses
+            Sidereal Zodiac · Lahiri Ayanamsha · True Rahu &amp; Ketu · Whole Sign Houses
           </p>
         </div>
 
