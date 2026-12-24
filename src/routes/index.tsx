@@ -3,8 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef } from "react";
 
+import { AboutCalculator } from "@/components/AboutCalculator";
 import { BirthForm, type FormErrors } from "@/components/BirthForm";
 import { ChartResults } from "@/components/ChartResults";
+import { NextSteps } from "@/components/NextSteps";
 import type { BirthInput } from "@/lib/astro/birth-input";
 import { calculateChart } from "@/lib/chart.functions";
 import { SOURCE_CODE_URL } from "@/lib/site";
@@ -100,7 +102,11 @@ function Index() {
           </p>
         </div>
 
-        <div className="mx-auto mt-10 max-w-2xl border border-border bg-card p-5 sm:p-8">
+        <div className="mx-auto mt-8 max-w-2xl">
+          <AboutCalculator />
+        </div>
+
+        <div className="mx-auto mt-8 max-w-2xl border border-border bg-card p-5 sm:p-8">
           <BirthForm
             pending={mutation.isPending}
             serverErrors={serverErrors}
@@ -112,6 +118,9 @@ function Index() {
           {chart ? (
             <div className="mt-14">
               <ChartResults chart={chart} />
+              <div className="mt-14">
+                <NextSteps />
+              </div>
             </div>
           ) : null}
         </div>
