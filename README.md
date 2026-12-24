@@ -7,6 +7,11 @@ drawn as a traditional South Indian chart.
 Planetary positions are calculated on the server by Swiss Ephemeris. Birth
 details are not stored.
 
+Copyright (C) 2027 Lunar Persuasion Publishing LLC.
+
+Public source code:
+https://github.com/lunarpersuasion/Lunar-Persuasion-Vedic-Calculator
+
 ## Licence
 
 This project is free software under the GNU Affero General Public License,
