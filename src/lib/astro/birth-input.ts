@@ -14,9 +14,11 @@ export const birthInputSchema = z
         minute: z.number().int().min(0).max(59),
       })
       .nullable(),
-    city: z.string().trim().min(1, "Enter the birth city.").max(120),
-    region: z.string().trim().min(1, "Enter the birth state or region.").max(120),
-    country: z.string().trim().min(1, "Enter the birth country.").max(120),
+    /** Identifier of the place the visitor picked from the lookup's suggestions. */
+    placeId: z
+      .number({ message: "Search for the birth location and select it from the list." })
+      .int()
+      .positive(),
   })
   .superRefine((v, ctx) => {
     const d = new Date(Date.UTC(v.year, v.month - 1, v.day));

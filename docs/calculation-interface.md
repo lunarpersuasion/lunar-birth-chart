@@ -5,7 +5,7 @@ draws whatever comes back.
 
 ```text
 Birth form ──> calculateChart (server function, src/lib/chart.functions.ts)
-                 1. resolveBirthPlace  city/region/country -> latitude, longitude, IANA time zone
+                 1. resolvePlaceById   selected place id    -> latitude, longitude, IANA time zone
                  2. computeChart       (src/lib/astro/chart.server.ts)
                       localToUtc       local clock time -> UT, historical offsets and DST
                       EphemerisEngine  UT + coordinates -> sidereal longitudes   <-- astronomy

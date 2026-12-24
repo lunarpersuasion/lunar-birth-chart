@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PlaceField } from "@/components/PlaceField";
 import {
   Select,
   SelectContent,
@@ -12,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { birthInputSchema, type BirthInput } from "@/lib/astro/birth-input";
+import type { PlaceSuggestion } from "@/lib/places";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -19,7 +21,7 @@ const MONTHS = [
 ];
 
 export type FormErrors = Partial<
-  Record<"name" | "date" | "time" | "city" | "region" | "country" | "form", string>
+  Record<"name" | "date" | "time" | "place" | "form", string>
 >;
 
 function toInt(text: string): number | null {
@@ -53,9 +55,7 @@ export function BirthForm({
   const [minute, setMinute] = useState("");
   const [meridiem, setMeridiem] = useState("");
   const [timeUnknown, setTimeUnknown] = useState(false);
-  const [city, setCity] = useState("");
-  const [region, setRegion] = useState("");
-  const [country, setCountry] = useState("");
+  const [place, setPlace] = useState<PlaceSuggestion | null>(null);
   const [localErrors, setLocalErrors] = useState<FormErrors | null>(null);
 
   const errors: FormErrors = localErrors ?? serverErrors;
@@ -86,13 +86,13 @@ export function BirthForm({
       }
     }
 
-    if (city.trim() === "") found.city = "Enter the birth city.";
-    if (region.trim() === "") found.region = "Enter the birth state or region.";
-    if (country.trim() === "") found.country = "Enter the birth country.";
+    if (place === null) {
+      found.place = "Search for the birth location and select it from the list.";
+    }
 
-    if (Object.keys(found).length === 0 && m !== null && d !== null && y !== null) {
+    if (Object.keys(found).length === 0 && m !== null && d !== null && y !== null && place) {
       const parsed = birthInputSchema.safeParse({
-        name, year: y, month: m, day: d, time, city, region, country,
+        name, year: y, month: m, day: d, time, placeId: place.id,
       });
       if (parsed.success) {
         setLocalErrors(null);
@@ -103,8 +103,8 @@ export function BirthForm({
         const key = issue.path[0];
         if (key === "year" || key === "month" || key === "day") found.date ??= issue.message;
         else if (key === "time") found.time ??= "Check the birth time.";
-        else if (key === "name" || key === "city" || key === "region" || key === "country")
-          found[key] ??= issue.message;
+        else if (key === "name") found.name ??= issue.message;
+        else if (key === "placeId") found.place ??= issue.message;
       }
     }
     setLocalErrors(found);
@@ -245,53 +245,15 @@ export function BirthForm({
         ) : null}
       </fieldset>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="sm:col-span-2">
-          <Label htmlFor={id("city")}>Birth city</Label>
-          <Input
-            id={id("city")}
-            className="mt-2"
-            value={city}
-            maxLength={120}
-            aria-invalid={errors.city ? true : undefined}
-            onChange={(e) => {
-              setCity(e.target.value);
-              clear();
-            }}
-          />
-          <FieldError id={id("city-err")} message={errors.city} />
-        </div>
-        <div>
-          <Label htmlFor={id("region")}>Birth state or region</Label>
-          <Input
-            id={id("region")}
-            className="mt-2"
-            value={region}
-            maxLength={120}
-            aria-invalid={errors.region ? true : undefined}
-            onChange={(e) => {
-              setRegion(e.target.value);
-              clear();
-            }}
-          />
-          <FieldError id={id("region-err")} message={errors.region} />
-        </div>
-        <div>
-          <Label htmlFor={id("country")}>Birth country</Label>
-          <Input
-            id={id("country")}
-            className="mt-2"
-            value={country}
-            maxLength={120}
-            aria-invalid={errors.country ? true : undefined}
-            onChange={(e) => {
-              setCountry(e.target.value);
-              clear();
-            }}
-          />
-          <FieldError id={id("country-err")} message={errors.country} />
-        </div>
-      </div>
+      <PlaceField
+        id={id("place")}
+        value={place}
+        error={errors.place}
+        onChange={(next) => {
+          setPlace(next);
+          clear();
+        }}
+      />
 
       <FieldError id={id("form-err")} message={errors.form} />
 
