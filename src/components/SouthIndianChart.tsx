@@ -47,7 +47,7 @@ export function SouthIndianChart({ chart }: { chart: ChartResult }) {
                 <line x1="0" y1="10" x2="10" y2="0" stroke="currentColor" strokeWidth="0.8" />
               </svg>
             ) : null}
-            <div className="flex items-baseline justify-between gap-1 text-[0.6rem] uppercase tracking-wider text-muted-foreground sm:text-[0.7rem]">
+            <div className="flex items-baseline justify-between gap-1 text-[0.6rem] font-medium uppercase tracking-wider text-muted-foreground sm:text-[0.7rem]">
               <span className={`truncate ${isAsc ? "pl-4 sm:pl-6" : ""}`}>{signAt(sign).name}</span>
               {house !== null ? <span className="shrink-0 text-gold-deep">{house}</span> : null}
             </div>
@@ -72,10 +72,10 @@ export function SouthIndianChart({ chart }: { chart: ChartResult }) {
         style={{ gridColumn: "2 / span 2", gridRow: "2 / span 2" }}
         className="flex flex-col items-center justify-center gap-1 p-3 text-center"
       >
-        <p className="font-display text-xl font-semibold sm:text-2xl">
+        <p className="font-display font-normal uppercase text-xl sm:text-2xl">
           {chart.birth.name ?? "Rasi Chart"}
         </p>
-        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
           {chart.birth.name ? "Rasi · " : ""}Lahiri
         </p>
         {chart.engine.isDemonstration ? (

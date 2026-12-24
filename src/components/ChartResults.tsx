@@ -31,7 +31,7 @@ function fmtCoord(value: number, pos: string, neg: string) {
 
 function SectionTitle({ children }: { children: string }) {
   return (
-    <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+    <h2 className="font-display font-normal uppercase text-2xl sm:text-3xl">
       {children}
       <span className="mt-2 block h-px w-16 bg-gold" />
     </h2>
@@ -41,7 +41,7 @@ function SectionTitle({ children }: { children: string }) {
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs uppercase tracking-wider text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</dt>
       <dd className="mt-0.5 break-words">{children}</dd>
     </div>
   );
@@ -50,10 +50,10 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 function PeriodCard({ title, period }: { title: string; period: DashaPeriod | null }) {
   return (
     <div className="border border-border bg-card p-4">
-      <p className="text-xs uppercase tracking-wider text-muted-foreground">{title}</p>
+      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{title}</p>
       {period ? (
         <>
-          <p className="mt-1 font-display text-2xl font-semibold">{PLANET_NAMES[period.lord]}</p>
+          <p className="mt-1 font-display font-normal uppercase text-2xl">{PLANET_NAMES[period.lord]}</p>
           <p className="mt-1 text-sm tabular-nums">
             {fmtDate(period.start)} – {fmtDate(period.end)}
           </p>
@@ -194,10 +194,10 @@ export function ChartResults({ chart }: { chart: ChartResult }) {
           <PeriodCard title="Current Mahadasha" period={dasha.currentMahadasha} />
           <PeriodCard title="Current Antardasha" period={dasha.currentAntardasha} />
           <div className="border border-border bg-card p-4">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Balance at birth
             </p>
-            <p className="mt-1 font-display text-2xl font-semibold">
+            <p className="mt-1 font-display font-normal uppercase text-2xl">
               {PLANET_NAMES[dasha.birthLord]}
             </p>
             <p className="mt-1 text-sm tabular-nums">
@@ -208,7 +208,7 @@ export function ChartResults({ chart }: { chart: ChartResult }) {
         </div>
 
         <div>
-          <h3 className="font-display text-xl font-semibold">Mahadasha sequence</h3>
+          <h3 className="font-display font-normal uppercase text-xl">Mahadasha sequence</h3>
           <Table className="mt-2">
             <TableHeader>
               <TableRow>

@@ -77,48 +77,57 @@
   --color-gold-soft: var(--gold-soft);
 }
 
+/* Shaimus Clean: brand heading font supplied by the owner (one weight only). */
+@font-face {
+  font-family: "Shaimus Clean";
+  src: url("/__l5e/assets-v1/7498d84c-45dc-4c1d-9438-00b92b47febb/ShaimusClean-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Shaimus Clean", "Playfair Display", Georgia, serif;
+  --font-sans: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.972 0.018 86);
-  --foreground: oklch(0.27 0.04 55);
-  --card: oklch(0.988 0.011 88);
-  --card-foreground: oklch(0.27 0.04 55);
+  --radius: 0.5rem;
+  --background: oklch(0.9851 0.0000 0.0); /* #FAFAFA */
+  --foreground: oklch(0.3088 0.0197 281.1); /* #2E2F3A */
+  --card: oklch(1.0000 0.0000 0.0); /* #FFFFFF */
+  --card-foreground: oklch(0.3088 0.0197 281.1); /* #2E2F3A */
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.32 0.05 55);
-  --primary-foreground: oklch(0.972 0.018 86);
-  --secondary: oklch(0.94 0.024 85);
-  --secondary-foreground: oklch(0.32 0.05 55);
-  --muted: oklch(0.945 0.022 85);
-  --muted-foreground: oklch(0.45 0.04 60);
-  --accent: oklch(0.92 0.045 85);
-  --accent-foreground: oklch(0.27 0.04 55);
+  --primary: oklch(0.5600 0.0139 43.2); /* #7C726E */
+  --primary-foreground: oklch(1.0000 0.0000 0.0); /* #FFFFFF */
+  --secondary: oklch(0.9534 0.0025 48.7); /* #F1EFEE */
+  --secondary-foreground: oklch(0.3088 0.0197 281.1); /* #2E2F3A */
+  --muted: oklch(0.9616 0.0017 67.8); /* #F3F2F1 */
+  --muted-foreground: oklch(0.4881 0.0159 281.2); /* #5E5F69 */
+  --accent: oklch(0.9471 0.0034 67.8); /* #EFEDEB */
+  --accent-foreground: oklch(0.3088 0.0197 281.1); /* #2E2F3A */
   --destructive: oklch(0.5 0.17 28);
   --destructive-foreground: oklch(0.98 0.01 86);
-  --border: oklch(0.85 0.04 82);
-  --input: oklch(0.8 0.045 80);
-  --ring: oklch(0.62 0.1 78);
-  --gold: oklch(0.62 0.1 78);
-  --gold-deep: oklch(0.5 0.09 72);
-  --gold-soft: oklch(0.93 0.05 88);
-  --chart-1: oklch(0.62 0.1 78);
-  --chart-2: oklch(0.32 0.05 55);
-  --chart-3: oklch(0.5 0.09 72);
-  --chart-4: oklch(0.75 0.08 85);
-  --chart-5: oklch(0.45 0.04 60);
-  --sidebar: oklch(0.96 0.02 86);
-  --sidebar-foreground: oklch(0.27 0.04 55);
-  --sidebar-primary: oklch(0.32 0.05 55);
-  --sidebar-primary-foreground: oklch(0.972 0.018 86);
-  --sidebar-accent: oklch(0.92 0.045 85);
-  --sidebar-accent-foreground: oklch(0.27 0.04 55);
-  --sidebar-border: oklch(0.85 0.04 82);
-  --sidebar-ring: oklch(0.62 0.1 78);
+  --border: oklch(0.9138 0.0035 67.8); /* #E4E2E0 */
+  --input: oklch(0.8687 0.0043 56.4); /* #D6D3D1 */
+  --ring: oklch(0.5600 0.0139 43.2); /* #7C726E */
+  --gold: oklch(0.5600 0.0139 43.2); /* #7C726E */
+  --gold-deep: oklch(0.4892 0.0133 45.6); /* #675E5A */
+  --gold-soft: oklch(0.9591 0.0034 67.8); /* #F3F1EF */
+  --chart-1: oklch(0.5600 0.0139 43.2); /* #7C726E */
+  --chart-2: oklch(0.3088 0.0197 281.1); /* #2E2F3A */
+  --chart-3: oklch(0.4892 0.0133 45.6); /* #675E5A */
+  --chart-4: oklch(0.7627 0.0108 48.6); /* #B8B0AC */
+  --chart-5: oklch(0.4881 0.0159 281.2); /* #5E5F69 */
+  --sidebar: oklch(1.0000 0.0000 0.0); /* #FFFFFF */
+  --sidebar-foreground: oklch(0.3088 0.0197 281.1); /* #2E2F3A */
+  --sidebar-primary: oklch(0.5600 0.0139 43.2); /* #7C726E */
+  --sidebar-primary-foreground: oklch(1.0000 0.0000 0.0); /* #FFFFFF */
+  --sidebar-accent: oklch(0.9471 0.0034 67.8); /* #EFEDEB */
+  --sidebar-accent-foreground: oklch(0.3088 0.0197 281.1); /* #2E2F3A */
+  --sidebar-border: oklch(0.9138 0.0035 67.8); /* #E4E2E0 */
+  --sidebar-ring: oklch(0.5600 0.0139 43.2); /* #7C726E */
 }
 
 .dark {
@@ -169,5 +178,17 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    /* Lining figures for degrees and dates; no faked bold for the single-weight heading font. */
+    font-feature-settings: "lnum";
+    font-synthesis: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 }

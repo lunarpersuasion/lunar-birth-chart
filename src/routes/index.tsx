@@ -73,8 +73,8 @@ function Index() {
       {embed ? null : (
         <header className="border-b border-border">
           <div className="mx-auto flex max-w-5xl items-baseline justify-between gap-4 px-5 py-5">
-            <p className="font-display text-2xl font-semibold tracking-wide">Lunar Persuasion</p>
-            <p className="hidden text-xs uppercase tracking-[0.25em] text-muted-foreground sm:block">
+            <p className="font-display font-normal uppercase text-2xl tracking-wide">Lunar Persuasion</p>
+            <p className="hidden text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground sm:block">
               Sidereal Vedic Astrology
             </p>
           </div>
@@ -83,8 +83,8 @@ function Index() {
 
       <main className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold-deep">Jyotisha</p>
-          <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold-deep">Jyotisha</p>
+          <h1 className="mt-3 font-display font-normal uppercase text-4xl leading-tight sm:text-5xl">
             Vedic Birth Chart Calculator
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
